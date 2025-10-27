@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Al-Maghfiroh - Layanan Perlengkapan Fardhu Kifayah</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Montserrat:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* CSS Variabel untuk Warna Tema */
+        :root {
+            --dark-green: #0a3d34; /* Hijau Tua (sesuai logo) */
+            --gold: #D4AF37;       /* Emas */
+            --white: #FFFFFF;
+            --light-gray: #f5f5ff;
+            --text-color: #333;
+            --danger-red: #e74c3c;
+        }
+
+        /* Reset dan Pengaturan Dasar */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--light-gray);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        /* Kontainer */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Pengaturan Judul */
+        h1, h2, h3, h4 {
+            font-family: 'Cinzel', serif;
+            color: var(--dark-green);
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            text-align: center;
+        }
+
+        p {
+            margin-bottom: 15px;
+        }
+
+        /* Utility Classes */
+        .text-center {
+            text-align: center;
+        }
+        .gold-text {
+            color: var(--gold);
+        }
+        .section-padding {
+            padding: 80px 0;
+        }
+
+        /* DIPERBARUI: Latar Belakang Hijau dengan Vektor Pola Bintang/Abstrak Islami */
+.section-green {
+    background-color: var(--dark-green);
+    color: var(--white);
+    /* BARU: Vektor Islami (pola bintang/percikan) */
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath fill='%23FFFFFF' fill-opacity='0.1' d='M12 0l-1.41 1.41L12 2.83l1.41-1.42L12 0zm0 24l-1.41-1.41L12 21.17l1.41 1.42L12 24zM2.83 12L1.41 13.41 0 12l1.41-1.41L2.83 12zm18.34 0L22.59 10.59 24 12l-1.41 1.41L21.17 12zM12 4c-4.41 0-8 3.59-8 8s3.59 8 8 8 8-3.59 8-8-3.59-8-8-8zm0 14c-3.31 0-6-2.69-6-6s2.69-6 6-6 6 2.69 6 6-2.69 6-6 6z'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+}
+        .section-green h2, .section-green h3 {
+            color: var(--white);
+        }
+        .section-green .gold-text {
+            color: var(--gold);
+        }
+
+        /* Tombol CTA (Call to Action) */
+        .cta-button {
+            display: inline-block;
+            background-color: var(--gold);
+            color: var(--dark-green);
+            padding: 12px 30px;
+            text-decoration: none;
+            font-weight: 700;
+            border-radius: 5px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            border: 2px solid var(--gold);
+        }
+        .cta-button:hover {
+            background-color: transparent;
+            color: var(--gold);
+        }
+        .cta-button-outline {
+            display: inline-block;
+            background-color: transparent;
+            color: var(--dark-green);
+            padding: 10px 30px;
+            text-decoration: none;
+            font-weight: 700;
+            border-radius: 5px;
+            border: 2px solid var(--dark-green);
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+        .cta-button-outline:hover {
+            background-color: var(--dark-green);
+            color: var(--white);
+        }
+
+        /* --- Header / Navigasi --- */
+        header {
+            background-color: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo-text {
+            font-family: 'Cinzel', serif;
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--dark-green);
+            text-decoration: none;
+        }
+        nav a {
+            margin-left: 25px;
+            text-decoration: none;
+            color: var(--dark-green);
+            font-weight: 500;
+            font-size: 16px;
+        }
+        nav a:hover {
+            color: var(--gold);
+        }
+
+        /* --- Hero Section --- */
+        #hero {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            min-height: 80vh;
+            overflow-x: hidden; /* Sembunyikan scrollbar horizontal jika ada */
+        }
+        .hero-logo {
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            margin-bottom: 25px;
+            border: 5px solid var(--gold);
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
+        }
+        #hero h1 {
+            color: var(--white);
+            font-size: 4.5rem; 
+            font-weight: 900; 
+            text-shadow: 0 4px 10px rgba(0,0,0,0.5); 
+        }
+        /* DIPERBARUI: Teks Hero dipisah dan baris pertama 1 baris */
+        #hero .hero-subtitle-1 {
+            color: var(--light-gray);
+            font-size: 1.2rem;
+            margin: 0 auto 5px auto;
+            text-align: center;
+            white-space: nowrap; /* Paksa 1 baris */
+        }
+        #hero .hero-subtitle-2 {
+            color: var(--light-gray);
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto 30px auto;
+            text-align: center;
+        }
+
+        /* --- Bagian Paket Harga --- */
+        .packages-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-top: 50px;
+        }
+        .package-card {
+            background-color: var(--white);
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            width: 340px;
+            padding: 30px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+        .package-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+        .package-card.featured {
+            border: 3px solid var(--gold);
+            transform: scale(1.05);
+        }
+        .package-card h3 {
+            color: var(--dark-green);
+            font-size: 1.8rem;
+            text-align: center;
+ 	}
+        .highlight-star {
+            color: var(--gold);
+            font-size: 1.1rem;
+        }
+        .package-card .price {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--gold);
+            margin: 10px 0;
+            text-align: center;
+            font-family: 'Montserrat', sans-serif;
+        }
+        .package-card ul {
+            list-style: none;
+            padding: 0;
+            margin: 20px 0;
+            text-align: left;
+            flex-grow: 1;
+        }
+        .package-card ul li {
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+        .package-card ul li::before {
+            content: '✓';
+            color: var(--dark-green);
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        .package-card ul li.excluded-item {
+            color: #999;
+            font-style: italic;
+            opacity: 0.9;
+        }
+        .package-card ul li.excluded-item::before {
+            content: '✗';
+            color: var(--danger-red);
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        .package-card .cta-button, .package-card .cta-button-outline {
+            width: 100%;
+            text-align: center;
+        }
+
+        /* --- Bagian Donasi --- */
+        #donasi {
+            padding: 80px 20px; 
+            text-align: center;
+            overflow-x: hidden; /* Sembunyikan scrollbar horizontal */
+        }
+        #donasi h2 {
+            color: var(--white);
+        }
+        .donasi-box {
+            max-width: 850px;
+            margin: 40px auto 0;
+            padding: 35px 50px;
+            background-color: rgba(0, 0, 0, 0.1); 
+            border: 2px dashed var(--gold);
+            border-radius: 15px;
+            position: relative;
+            box-shadow: 0 0 20px rgba(0,0,0,0.3);
+        }
+        .donasi-box p {
+            font-size: 1.2rem;
+            line-height: 1.7;
+            margin-bottom: 0;
+            color: var(--white);
+        }
+        /* DIPERBARUI: Teks Donasi dipisah dan baris pertama 1 baris */
+        .donasi-box .donasi-subtitle-1 {
+            white-space: nowrap; /* Paksa 1 baris */
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+        .donasi-box .donasi-subtitle-2 {
+             font-size: 1.1rem; /* Sedikit lebih kecil */
+        }
+        .donasi-box::before {
+            content: '“';
+            font-family: 'Cinzel', serif;
+            font-size: 6rem;
+            color: var(--gold);
+            opacity: 0.3;
+            position: absolute;
+            top: 5px;
+            left: 15px;
+            line-height: 1;
+        }
+        .donasi-box::after {
+            content: '”';
+            font-family: 'Cinzel', serif;
+            font-size: 6rem;
+            color: var(--gold);
+            opacity: 0.3;
+            position: absolute;
+            bottom: -30px;
+            right: 15px;
+            line-height: 1;
+        }
+
+        /* --- Bagian USP (Unique Selling Proposition) --- */
+        .usp-container {
+            max-width: 1200px;
+            margin: 50px auto 0;
+            overflow-x: auto; /* Agar tabel responsif di mobile */
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: var(--white);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+        /* DIPERBARUI: Ukuran font tabel diperkecil */
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px 15px; /* Padding dikurangi */
+            text-align: left;
+            font-size: 0.85rem; /* Ukuran font TD diperkecil */
+        }
+        th {
+            background-color: var(--dark-green);
+            color: var(--white);
+            font-family: 'Cinzel', serif;
+            font-size: 0.9rem; /* Ukuran font TH diperkecil (dari 1.1rem) */
+        }
+        tbody tr:nth-child(even) {
+            background-color: var(--light-gray);
+        }
+        tbody tr:hover {
+            background-color: #e0f2f1; /* Hijau sangat muda */
+        }
+        td:first-child {
+            font-weight: 700;
+            color: var(--dark-green);
+        }
+
+        /* --- Bagian Testimoni --- */
+        .testimoni-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 25px;
+            margin-top: 50px;
+        }
+        .testi-card {
+            background-color: var(--white);
+            border-left: 6px solid var(--gold);
+            border-radius: 5px;
+            padding: 25px;
+            width: 48%;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            text-align: left;
+        }
+        .testi-card p {
+            font-style: italic;
+            color: #555;
+            font-size: 1.1rem;
+        }
+        .testi-card h4 {
+            margin: 15px 0 5px 0;
+            color: var(--dark-green);
+            font-size: 1.2rem;
+        }
+        .testi-card span {
+            font-size: 0.9rem;
+            color: #777;
+        }
+
+        /* --- Bagian Checkout / Pemesanan --- */
+        #checkout-form {
+            max-width: 700px;
+            margin: 40px auto 0;
+            background-color: var(--white);
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            text-align: left;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 700;
+            color: var(--dark-green);
+            font-size: 1.1rem;
+        }
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1rem;
+        }
+        #checkout-form .cta-button {
+            width: 100%;
+            border: none;
+            cursor: pointer;
+            font-size: 1.2rem;
+            padding: 15px;
+        }
+        #checkout-form .cta-button:hover {
+            background-color: var(--dark-green);
+            color: var(--gold);
+        }
+
+        /* --- Footer --- */
+        footer {
+            padding-top: 60px;
+        }
+        footer .container {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 30px;
+            text-align: left;
+        }
+        .footer-col {
+            width: 30%;
+            min-width: 280px;
+        }
+        .footer-col h4 {
+            color: var(--gold);
+            font-size: 1.5rem;
+            border-bottom: 2px solid var(--gold);
+            padding-bottom: 10px;
+            display: inline-block;
+        }
+        .footer-col p, .footer-col a {
+            color: var(--white);
+            text-decoration: none;
+        }
+        .footer-col a:hover {
+            text-decoration: underline;
+        }
+        .footer-bottom {
+            text-align: center;
+            padding: 25px;
+            margin-top: 40px;
+            border-top: 1px solid #ffffff20;
+            font-size: 0.9rem;
+        }
+
+        /* --- Responsive Design --- */
+        @media (max-width: 992px) {
+            h2 {
+                font-size: 2rem;
+            }
+            #hero h1 {
+                font-size: 3.5rem; /* Ukuran disesuaikan di mobile */
+            }
+            /* Menyesuaikan teks 1 baris di mobile agar bisa di-scroll */
+            #hero .hero-subtitle-1,
+            .donasi-box .donasi-subtitle-1 {
+                white-space: normal; /* Biarkan wrap di mobile */
+            }
+            .packages-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            .package-card {
+                width: 90%;
+                max-width: 400px;
+            }
+            .package-card.featured {
+                transform: scale(1); /* Matikan zoom di mobile */
+            }
+            .testi-card {
+                width: 100%;
+            }
+            footer .container {
+                flex-direction: column;
+                text-align: center;
+            }
+            .footer-col {
+                width: 100%;
+            }
+            .footer-col h4 {
+                display: block;
+                border: none;
+                border-bottom: 2px solid var(--gold);
+                margin: 0 auto 10px auto;
+            }
+        }
+        @media (max-width: 768px) {
+            header .container {
+                flex-direction: column;
+                gap: 10px;
+            }
+            nav {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            nav a {
+                margin: 5px 10px;
+            }
+            #hero h1 {
+                font-size: 2.8rem; /* Ukuran disesuaikan di mobile */
+            }
+            #hero .hero-subtitle-1,
+            #hero .hero-subtitle-2 {
+                font-size: 1rem;
+            }
+            .donasi-box {
+                padding: 25px 20px;
+            }
+            .donasi-box p {
+                font-size: 1rem;
+            }
+            .donasi-box .donasi-subtitle-2 {
+                font-size: 0.9rem;
+            }
+            .donasi-box::before {
+                font-size: 4rem;
+                top: 0;
+                left: 5px;
+            }
+            .donasi-box::after {
+                font-size: 4rem;
+                bottom: -20px;
+                right: 5px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <a href="#hero" class="logo-text">Al-Maghfiroh</a>
+            <nav>
+                <a href="#packages">Paket Layanan</a>
+                <a href="#usp">Keunggulan Kami</a>
+                <a href="#testimoni">Testimoni</a>
+                <a href="#donasi">Program Donasi</a>
+                <a href="#checkout">Pesan Sekarang</a>
+            </nav>
+        </div>
+    </header>
+
+    <section id="hero" class="section-green">
+        <img src="almagh.png.jpg" alt="Logo Al-Maghfiroh" class="hero-logo">
+        <h1 class="gold-text">Al-Maghfiroh</h1>
+        <p class="hero-subtitle-1">Layanan Perlengkapan Fardhu Kifayah Lengkap, Amanah, dan Sesuai Syariat.</p>
+        <p class="hero-subtitle-2">Siap Melayani 24 Jam dengan Sepenuh Hati.</p>
+        <a href="#checkout" class="cta-button">Hubungi Kami (Respon Cepat)</a>
+    </section>
+
+    <section id="packages" class="section-padding">
+        <div class="container">
+            <h2>Pilihan Paket Fardhu Kifayah</h2>
+            <p class="text-center">Kami menyediakan paket lengkap untuk berbagai kebutuhan, tersedia untuk ukuran:<br>
+            <strong>Dewasa, Remaja, dan Anak-anak (Pria & Wanita).</strong></p>
+            
+            <div class="packages-container">
+                <div class="package-card">
+                    <h3>Paket Ekonomis</h3>
+                    <div class="price">Rp650.000,-</div>
+                    <ul>
+                        <li>Kualitas Kain Kafan Standar</li>
+			<li>Perlengkapan Kain Kafan</li>
+                        <li>Perlengkapan Mandi Jenazah</li>
+			<li>Perlengkapan Tambahan</li>
+                        <li>Perlengkapan Pendukung</li>
+                        <li>Lembar Panduan Fardhu Kifayah</li>
+                        <li class="excluded-item">Handuk</li>
+                        <li class="excluded-item">Semua Paket tidak tersedia Bunga Tabur & Pandan</li>
+                    </ul>
+                    <a href="#checkout" class="cta-button-outline">Pilih Paket</a>
+                </div>
+
+                <div class="package-card featured">
+                    <h3>Paket Standart</h3>
+                    <div class="price">Rp750.000,-</div>
+                    <ul>
+                        <li>Kualitas Kain Kafan Lebih Tebal</li>
+			<li>Perlengkapan Kain Kafan</li>
+                        <li>Perlengkapan Mandi Jenazah</li>
+			<li>Perlengkapan Tambahan</li>
+                        <li>Perlengkapan Pendukung</li>
+                        <li>Lembar Panduan Fardhu Kifayah</li>
+                        <li>Kualitas Perlengkapan Lebih Baik dan Tambahan Handuk</li>
+                        <li class="excluded-item">Semua Paket tidak tersedia Bunga Tabur & Pandan</li>
+                    </ul>
+                    <a href="#checkout" class="cta-button">Paling Banyak Dipilih</a>
+                </div>
+
+                <div class="package-card">
+                    <h3>Paket Premium</h3>
+                    <div class="price">Rp1.000.000,-</div>
+                    <ul>
+                        <li>Kualitas Kain Kafan Premium</li>
+			<li>Perlengkapan Kain Kafan</li>
+                        <li>Perlengkapan Mandi Jenazah</li>
+			<li>Perlengkapan Tambahan</li>
+                        <li>Perlengkapan Pendukung</li>
+                        <li>Lembar Panduan Fardhu Kifayah</li>
+                        <li>Kualitas Perlengkapan Premium dan Tambahan Handuk</li>
+                        <li class="excluded-item">Semua Paket tidak tersedia Bunga Tabur & Pandan</li>
+                    </ul>
+                    <a href="#checkout" class="cta-button-outline">Pilih Paket</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="donasi" class="section-green">
+        <div class="container">
+            <h2>Program <span class="gold-text">Sedekah Kifayah</span> Al-Maghfiroh</h2>
+            <div class="donasi-box">
+                <p class="donasi-subtitle-1">Kami percaya, tiap jiwa berhak mendapat penghormatan terakhir yang layak.</p>
+                <p class="donasi-subtitle-2">Melalui program ini, setiap <strong>10 pembelian paket</strong> fardhu kifayah, kami berkomitmen untuk <strong>menyumbangkan 1 paket lengkap secara gratis</strong> kepada Dhuafa dan warga kurang mampu yang membutuhkan.
+                <br><br>" Pembelian Anda turut membantu meringankan beban sesama. "</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="usp" class="section-padding">
+        <div class="container">
+            <h2>Keunggulan Layanan <span class="gold-text">Al-Maghfiroh</span></h2>
+            <p class="text-center">Mengapa memilih kami di saat yang paling membutuhkan?</p>
+
+            <div class="usp-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Keunggulan (USP)</th>
+                            <th>Deskrippsi</th>
+                            <th>Nilai Jual bagi Anda</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Layanan Paket Lengkap Terpersonalisasi</td>
+                            <td>Menyediakan paket lengkap yang bisa disesuaikan (Dewasa, Remaja, Anak).</td>
+                            <td>Pelanggan tidak perlu repot mencari perlengkapan satu per satu.</td>
+                        </tr>
+                        <tr>
+                            <td>Kualitas & Kesucian Terjamin</td>
+                            <td>Menggunakan bahan higienis, disterilkan, dan sesuai syariat.</td>
+                            <td>Ketenangan batin bahwa proses dilakukan dengan bahan yang suci.</td>
+                        </tr>
+                        <tr>
+                            <td>Layanan Pendampingan dan Edukasi</td>
+                            <td>Menyertakan buku panduan, video tutorial, atau konsultasi online gratis.</td>
+                            <td>Membantu keluarga menjalankan prosesi dengan benar dan khusyuk.</td>
+                        </tr>
+                        <tr>
+                            <td>Respons Cepat & Siap Antar 24/7</td>
+                            <td>Jaminan pengiriman cepat (area Deli Tua & sekitarnya) kapanpun dibutuhkan.</td>
+                            <td>Menghilangkan rasa cemas, perlengkapan tiba tepat waktu.</td>
+                        </tr>
+                        <tr>
+                            <td>Inovasi Perlengkapan Praktis</td>
+                            <td>Menciptakan produk inovatif seperti "Kain Kafan Siap Pakai".</td>
+                            <td>Menghemat waktu dan tenaga, membuat proses lebih efisien.</td>
+                        </tr>
+                        <tr>
+                            <td>Fokus pada Kesejahteraan Emosional</td>
+                            <td>Menyertakan panduan doa & kartu duka, dikemas dengan khidmat.</td>
+                            <td>Menunjukkan empati dan membantu keluarga merasa didukung.</td>
+                        </tr>
+                        <tr>
+                            <td>Kemitraan dengan Komunitas</td>
+                            <td>Bekerja sama dengan masjid dan pengurus pemakaman lokal.</td>
+                            <td>Menumbuhkan kepercayaan karena direkomendasikan lembaga kredibel.</td>
+                        </tr>
+                        <tr>
+                            <td>Transparansi dan Donasi</td>
+                            <td>Program "10 Gratis 1" untuk warga kurang mampu.</td>
+                            <td>Pembelian Anda bernilai ibadah dan sedekah jariyah.</td>
+                        </tr>
+                        <tr>
+                            <td>Bahan Ramah Lingkungan</td>
+                            <td>Menggunakan bahan-bahan biodegradable dan serat alami.</td>
+                            <td>Pilihan yang etis dan berkelanjutan bagi yang peduli lingkungan.</td>
+                        </tr>
+                        <tr>
+                            <td>Desain Elegan dan Syar'i</td>
+                            <td>Mengemas produk dengan desain yang bersih, elegan, dan khidmat.</td>
+                            <td>Memberikan kesan penghormatan terakhir yang maksimal.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <section id="testimoni" class="section-padding" style="background-color: var(--white);">
+        <div class="container">
+            <h2>Apa Kata <span class="gold-text">Mereka</span></h2>
+            
+            <div class="testimoni-container">
+                <div class="testi-card">
+                    <p>"Pelayanannya sangat cepat dan responsif. Dini hari kami telepon, tim Al-Maghfiroh langsung antar. Di tengah kedukaan, kami sangat terbantu dengan paket lengkapnya."</p>
+                    <h4>- Ust. Syafri Ubaidillah</h4>
+                    <span>Tokoh Agama</span>
+                </div>
+                <div class="testi-card">
+                    <p>"Kain kafannya berkualitas, bersih, dan wangi. Buku panduannya juga sangat jelas. Amanah sekali, semua perlengkapan tidak ada yang kurang. Terima kasih Al-Maghfiroh."</p>
+                    <h4>- Ibu Hj. Ermawati</h4>
+                    <span>Pimpinan STM Al-Fajar (Kaum Ibu)</span>
+                </div>
+                <div class="testi-card">
+                    <p>"Saya pesan jam 2 pagi, dan langsung diantar. Benar-benar layanan 24 jam yang sangat membantu. Harganya juga terjangkau untuk kualitas yang diberikan."</p>
+                    <h4>- Ust. Oktri Gede Jaya</h4>
+                    <span>Petugas Bilal Mayyit</span>
+                </div>
+                <div class="testi-card">
+                    <p>"Program donasi 10 gratis 1 sangat mulia. Kita tidak hanya membeli untuk kebutuhan sendiri, tapi juga otomatis ikut bersedekah untuk yang membutuhkan. Semoga berkah."</p>
+                    <h4>- Ust. Kholid Maksudm</h4>
+                    <span>Ketua DMI Cabang Deli Tua</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="checkout" class="section-padding section-green">
+        <div class="container">
+            <h2 class="text-center">Formulir <span class="gold-text">Pemesanan Cepat</span></h2>
+            <p class="text-center">Silakan isi data di bawah ini. Tim kami akan segera menghubungi Anda via WhatsApp untuk konfirmasi pesanan dan pengiriman.</p>
+
+            <form id="checkout-form">
+                <div class="form-group">
+                    <label for="nama">Nama Pemesan</label>
+                    <input type="text" id="nama" name="nama" placeholder="Contoh: Budi Hartono" required>
+                </div>
+                <div class="form-group">
+                    <label for="whatsapp">Nomor WhatsApp Aktif</label>
+                    <input type="tel" id="whatsapp" name="whatsapp" placeholder="Contoh: 08123456789" required>
+                </div>
+                <div class="form-group">
+                    <label for="alamat-kirim">Alamat Pengiriman Lengkap</label>
+                    <textarea id="alamat-kirim" name="alamat-kirim" rows="3" placeholder="Masukkan nama jalan, nomor rumah, dan patokan" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="paket">Keterangan Paket yang Dipilih</label>
+                    <select id="paket" name="paket" required>
+                        <option value="">-- Silakan Pilih Paket --</option>
+                        <option value="Premium - Rp1.000.000">Paket Premium - Rp1.000.000,-</option>
+                        <option value="Standart - Rp750.000">Paket Standart - Rp750.000,-</option>
+                        <option value="Ekonomis - Rp650.000">Paket Ekonomis - Rp650.000,-</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="ukuran">Ukuran Jenazah</label>
+                    <select id="ukuran" name="ukuran" required>
+                        <option value="">-- Silakan Pilih Ukuran --</option>
+                        <option value="Dewasa Laki-laki">Dewasa Laki-laki</option>
+                        <option value="Dewasa Wanita">Dewasa Wanita</option>
+                        <option value="Remaja">Remaja</option>
+                        <option value="Anak-anak">Anak-anak</option>
+                    </select>
+                </div>
+                <button type="submit" class="cta-button">Kirim Pesanan via WhatsApp</button>
+            </form>
+        </div>
+    </section>
+
+    <footer class="section-green">
+        <div class="container">
+            <div class="footer-col">
+                <h4>Al-Maghfiroh</h4>
+                <p>Layanan Perlengkapan Fardhu Kifayah Amanah, Cepat, dan Sesuai Syariat untuk Wilayah Medan, Deli Serdang dan sekitarnya.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Kontak Kami</h4>
+                <p><strong>WhatsApp (Respon Cepat) :</strong><br> 
+                    <a href="https://api.whatsapp.com/send?phone=6285277165787" target="_blank">+62 852-7716-5787 (Klik)</a>
+                </p>
+                <p><strong>Alamat Toko :</strong><br> 
+                    Jl. Pahlawan Kedai Durian, Deli Tua, Deli Serdang, Sumatera Utara
+                </p>
+            </div>
+            <div class="footer-col">
+                <h4>Jam Operasional</h4>
+                <p>Setiap Hari :<br>
+                <strong>24/7  </strong></p>
+                <p>Kami memahami kebutuhan Anda mendesak dan siap melayani kapanpun.</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2025 Al-Maghfiroh. Semua Hak Cipta Dilindungi.
+    </footer>
+
+    <script>
+        document.getElementById('checkout-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Ambil data dari form
+            const nama = document.getElementById('nama').value;
+            const wa_user = document.getElementById('whatsapp').value;
+            const alamat = document.getElementById('alamat-kirim').value;
+            const paket = document.getElementById('paket').value;
+            const ukuran = document.getElementById('ukuran').value;
+            
+            // Nomor WhatsApp Admin
+            const wa_admin = "6285277165787";
+            
+            // Format pesan WhatsApp
+            const message = `Assalamualaikum, Admin Al-Maghfiroh.
+            
+Saya ingin memesan paket fardhu kifayah:
+----------------------------------------
+*Nama Pemesan:* ${nama}
+*No. WA Pemesan:* ${wa_user}
+*Alamat Kirim:* ${alamat}
+*Paket Dipilih:* ${paket}
+*Ukuran Jenazah:* ${ukuran}
+----------------------------------------
+            
+Mohon segera dikonfirmasi dan diantarkan. Terima kasih.`;
+            
+            // Buat URL WhatsApp
+            const wa_url = `https://api.whatsapp.com/send?phone=${wa_admin}&text=${encodeURIComponent(message)}`;
+            
+            // Buka WhatsApp di tab baru
+            window.open(wa_url, '_blank');
+        });
+    </script>
+
+</body>
+</html>
